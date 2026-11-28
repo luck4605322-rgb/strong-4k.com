@@ -1,3 +1,4 @@
+import Script from 'next/script'
 import type { Metadata, Viewport } from 'next'
 import '../globals.css'
 import { SEO_LANG_LABEL, seoContent } from '@/lib/seo-content'
@@ -170,7 +171,14 @@ export default async function RootLayout({
         <link rel="preload" as="video" href="/videos/soccer-hero.mp4" type="video/mp4" />
         <link rel="preload" as="image" href="/images/soccer-hero.png" fetchPriority="high" />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-V35WSCGX7Q"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-V35WSCGX7Q');`}
+        </Script>{children}</body>
     </html>
   )
 }
