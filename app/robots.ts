@@ -9,6 +9,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/_next/static/media/", "/favicon.ico", "/*.woff2"],
     },
     sitemap: `${BASE_URL}/sitemap.xml`,
     host: BASE_URL,
