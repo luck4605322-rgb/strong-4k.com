@@ -13,3 +13,7 @@
 # Legacy /en prefix -> English root
 /en      /  301
 /en/*    /  301
+
+# Legacy 404 paths -> homepage
+/index.htm  /  301
+/month      /  301
