@@ -113,6 +113,19 @@ const MERCHANT_RETURN_POLICY = {
 
 const PRODUCT_IMAGES = [`${SITE_URL}/images/strong-8k-logo-mark.png`]
 
+// Hero background video (components/hero.tsx), present on every localized
+// home page. duration parsed from the MP4 mvhd box (5.21s); uploadDate is the
+// first git commit that added the file.
+const HERO_VIDEO = {
+  name: 'STRONG 8K IPTV stadium hero video',
+  description:
+    'Stadium football action looping behind the STRONG 8K IPTV homepage headline.',
+  thumbnailUrl: `${SITE_URL}/images/soccer-hero.png`,
+  contentUrl: `${SITE_URL}/videos/soccer-hero.mp4`,
+  uploadDate: '2026-11-30',
+  duration: 'PT5S',
+}
+
 export function StructuredData({ locale = 'en' }: { locale?: SeoLocale }) {
   const canonical = `${SITE_URL}${pathFor(locale)}/`
 
@@ -211,6 +224,18 @@ export function StructuredData({ locale = 'en' }: { locale?: SeoLocale }) {
     ],
   }
 
+  const videoSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: HERO_VIDEO.name,
+    description: HERO_VIDEO.description,
+    thumbnailUrl: [HERO_VIDEO.thumbnailUrl],
+    uploadDate: HERO_VIDEO.uploadDate,
+    duration: HERO_VIDEO.duration,
+    contentUrl: HERO_VIDEO.contentUrl,
+    isFamilyFriendly: true,
+  }
+
   return (
     <>
       <script
@@ -224,6 +249,10 @@ export function StructuredData({ locale = 'en' }: { locale?: SeoLocale }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(videoSchema) }}
       />
     </>
   )
