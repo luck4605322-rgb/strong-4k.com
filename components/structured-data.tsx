@@ -122,7 +122,7 @@ const HERO_VIDEO = {
     'Stadium football action looping behind the STRONG 8K IPTV homepage headline.',
   thumbnailUrl: `${SITE_URL}/images/soccer-hero.png`,
   contentUrl: `${SITE_URL}/videos/soccer-hero.mp4`,
-  uploadDate: '2026-11-30',
+  uploadDate: '2026-11-30T12:19:30+08:00',
   duration: 'PT5S',
 }
 
